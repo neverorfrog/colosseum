@@ -1,0 +1,83 @@
+site_name: Colosseum
+site_description: Colosseum Documentation
+copyright: "2025, Colosseum Team"
+site_url: https://neverorfrog.github.io/colosseum/
+repo_url: https://github.com/neverorfrog/colosseum.git
+repo_name: neverorfrog/colosseum
+
+nav:
+  - Home: index.md
+  - Guide:
+      - Setup: guide/setup.md
+      - Training: guide/training.md
+      - Evaluation: guide/evaluation.md
+      - Motion tracking: guide/tracking.md
+      - Motions: guide/motions.md
+      - Deployment: guide/deployment.md
+      - Concepts: guide/concepts.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+theme:
+  name: material
+  favicon: assets/logo.png
+  logo: assets/logo_bw.png
+  font:
+    text: Red Hat Text
+    code: JetBrains Mono
+
+  palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference
+
+  features:
+    - content.tabs.link
+    - content.code.copy
+    - content.action.edit
+    - content.code.annotate
+    - content.tooltips
+    - content.code.select
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+
+  icon:
+    edit: material/pencil
+    view: material/eye
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js

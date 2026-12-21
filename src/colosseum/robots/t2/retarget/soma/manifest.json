@@ -1,0 +1,9 @@
+{
+  "name": "booster_t2",
+  "desc": {
+    "xml_path": "../../xmls/t2.xml"
+  },
+  "retarget_configs": {
+    "soma": "retargeter.json"
+  }
+}

@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=none
+# T2:
+# BONES-SEED native SOMA BVHs (paths relative to data/), whole takes, retargeted with SOMA.
+# Neutral style: standing, walk/jog in 8 directions, arcs, turns, starts/stops, sprint
+# starts/stops, in-place turns. The right-sideways walk/jog are BONES mirrors (_M).
+# T1:
+# BONES-SEED native SOMA BVHs (paths relative to data/), whole takes, retargeted
+# with SOMA's bundled booster_t1 target (then leveled onto the floor).
+# Neutral style, >= 3.5 s, one actor per take where possible: walk/jog in 8 directions,
+# arcs, turns, starts/stops, sprint starts/stops, in-place turns. The right-sideways
+# walks are BONES mirrors (_M) of left-sideways takes.
+clips:
+  # Per stem, the take with the least lean and waist roll/yaw (measured on the BONES G1
+  # retargets of all actors) at the original take's speed, without labelled extra content.
+  # Not run_start_180_R_002__A333 / walk_ff_loop_315_001__A053: the T2 ground correction
+  # finds no feasible solution / does not converge.
+  # In-place turns (pure idle loops excluded).
+  - name: idle_turn_270_001__A048
+    source: bones-seed/soma_uniform/bvh/221010/idle_turn_270_001__A048.bvh
+  - name: idle_turn_270_001__A053
+    source: bones-seed/soma_uniform/bvh/221012/idle_turn_270_001__A053.bvh
+  - name: idle_turn_360_001__A054
+    source: bones-seed/soma_uniform/bvh/221012/idle_turn_360_001__A054.bvh
+  - name: step_rotate_idle_090_001__A024
+    source: bones-seed/soma_uniform/bvh/220713/step_rotate_idle_090_001__A024.bvh
+  # Walk: forward with starts/stops, backward, 8 directions, arcs, turn.
+  - name: walk_ff_loop_180_R_001__A049
+    source: bones-seed/soma_uniform/bvh/221011/walk_ff_loop_180_R_001__A049.bvh
+  - name: neutral_walk_180_R_001__A438
+    source: bones-seed/soma_uniform/bvh/230112/neutral_walk_180_R_001__A438.bvh
+  - name: walk_ff_start_180_R_001__A419
+    source: bones-seed/soma_uniform/bvh/230710/walk_ff_start_180_R_001__A419.bvh
+  - name: walk_forward_start_001__A030
+    source: bones-seed/soma_uniform/bvh/220720/walk_forward_start_001__A030.bvh
+  - name: walk_ff_stop_180_R_003__A049
+    source: bones-seed/soma_uniform/bvh/221011/walk_ff_stop_180_R_003__A049.bvh
+  - name: walk_forward_stop_003__A024
+    source: bones-seed/soma_uniform/bvh/220713/walk_forward_stop_003__A024.bvh
+  - name: walk_backward_loop_001__A021
+    source: bones-seed/soma_uniform/bvh/220713/walk_backward_loop_001__A021.bvh
+  - name: walk_backward_loop_001__A022
+    source: bones-seed/soma_uniform/bvh/220713/walk_backward_loop_001__A022.bvh
+  - name: walk_backward_stop_005__A024
+    source: bones-seed/soma_uniform/bvh/220713/walk_backward_stop_005__A024.bvh
+  - name: walk_backward_stop_002__A036
+    source: bones-seed/soma_uniform/bvh/220721/walk_backward_stop_002__A036.bvh
+  - name: walk_sideway_090_loop_002__A036
+    source: bones-seed/soma_uniform/bvh/220721/walk_sideway_090_loop_002__A036.bvh
+  - name: walk_sideway_045_loop_001__A036
+    source: bones-seed/soma_uniform/bvh/220721/walk_sideway_045_loop_001__A036.bvh
+  - name: walk_sideway_135_loop_002__A024
+    source: bones-seed/soma_uniform/bvh/220713/walk_sideway_135_loop_002__A024.bvh
+  - name: walk_ff_loop_225_002__A053
+    source: bones-seed/soma_uniform/bvh/221012/walk_ff_loop_225_002__A053.bvh
+  - name: walk_ff_loop_315_002__A054
+    source: bones-seed/soma_uniform/bvh/221012/walk_ff_loop_315_002__A054.bvh
+  - name: walk_arc_cw_loop_001__A049
+    source: bones-seed/soma_uniform/bvh/221011/walk_arc_cw_loop_001__A049.bvh
+  - name: turn_walk_360_002__A053
+    source: bones-seed/soma_uniform/bvh/221012/turn_walk_360_002__A053.bvh
+  # Jog: forward with starts/stops, 8 directions, arcs, turn.
+  - name: jog_ff_stop_180_R_004__A368
+    source: bones-seed/soma_uniform/bvh/230516/jog_ff_stop_180_R_004__A368.bvh
+  - name: jog_ff_start_180_R_002__A209
+    source: bones-seed/soma_uniform/bvh/230222/jog_ff_start_180_R_002__A209.bvh
+  - name: jog_sideway_090_loop_002__A036
+    source: bones-seed/soma_uniform/bvh/220721/jog_sideway_090_loop_002__A036.bvh
+  - name: jog_sideway_045_loop_001__A024
+    source: bones-seed/soma_uniform/bvh/220713/jog_sideway_045_loop_001__A024.bvh
+  - name: jog_sideway_135_loop_002__A021
+    source: bones-seed/soma_uniform/bvh/220713/jog_sideway_135_loop_002__A021.bvh
+  - name: jog_ff_loop_225_004__A096
+    source: bones-seed/soma_uniform/bvh/230102/jog_ff_loop_225_004__A096.bvh
+  - name: jog_ff_loop_270_001__A049
+    source: bones-seed/soma_uniform/bvh/221011/jog_ff_loop_270_001__A049.bvh
+  - name: jog_ff_loop_315_003__A049
+    source: bones-seed/soma_uniform/bvh/221011/jog_ff_loop_315_003__A049.bvh
+  - name: jog_arc_cw_loop_001__A049
+    source: bones-seed/soma_uniform/bvh/221011/jog_arc_cw_loop_001__A049.bvh
+  - name: turn_jog_360_002__A053
+    source: bones-seed/soma_uniform/bvh/221012/turn_jog_360_002__A053.bvh
+  # Fast: fast arcs, sprint starts and stops.
+  - name: jog_arc_cw_loop_R_fast_001__A452
+    source: bones-seed/soma_uniform/bvh/230907/jog_arc_cw_loop_R_fast_001__A452.bvh
+  - name: jog_arc_cw_loop_R_very_fast_001__A452
+    source: bones-seed/soma_uniform/bvh/230907/jog_arc_cw_loop_R_very_fast_001__A452.bvh
+  - name: run_start_180_R_002__A331
+    source: bones-seed/soma_uniform/bvh/230418/run_start_180_R_002__A331.bvh
+  - name: run_stop_180_R_001__A326
+    source: bones-seed/soma_uniform/bvh/230417/run_stop_180_R_001__A326.bvh
+  # --- Curated for the T1 ---
+  - name: Loop_Forward_Walk_001__A017
+    source: bones-seed/soma_uniform/bvh/220705/Loop_Forward_Walk_001__A017.bvh
+  - name: Loop_Forward_Walk_001__A018
+    source: bones-seed/soma_uniform/bvh/220705/Loop_Forward_Walk_001__A018.bvh
+  - name: Loop_Forward_Walk_001__A019
+    source: bones-seed/soma_uniform/bvh/220705/Loop_Forward_Walk_001__A019.bvh
+  - name: Loop_Forward_Walk_001__A020
+    source: bones-seed/soma_uniform/bvh/220705/Loop_Forward_Walk_001__A020.bvh
+  # Not __A023/__A024: those takes barely move (0.04-0.09 m/s).
+  - name: walk_sideway_090_loop_001__A025
+    source: bones-seed/soma_uniform/bvh/220714/walk_sideway_090_loop_001__A025.bvh
+  - name: walk_sideway_090_loop_001__A025_M
+    source: bones-seed/soma_uniform/bvh/220714/walk_sideway_090_loop_001__A025_M.bvh
+  - name: walk_sideway_090_loop_001__A026_M
+    source: bones-seed/soma_uniform/bvh/220714/walk_sideway_090_loop_001__A026_M.bvh
+  - name: walk_sideway_045_loop_201__A028
+    source: bones-seed/soma_uniform/bvh/220714/walk_sideway_045_loop_201__A028.bvh
+  - name: walk_sideway_090_loop_001__A029
+    source: bones-seed/soma_uniform/bvh/220720/walk_sideway_090_loop_001__A029.bvh
+  - name: walk_ff_loop_225_001__A049
+    source: bones-seed/soma_uniform/bvh/221011/walk_ff_loop_225_001__A049.bvh
+  - name: walk_ff_loop_315_001__A050
+    source: bones-seed/soma_uniform/bvh/221011/walk_ff_loop_315_001__A050.bvh
+  - name: walk_forward_stop_001__A031
+    source: bones-seed/soma_uniform/bvh/220720/walk_forward_stop_001__A031.bvh
+  - name: walk_arc_cw_loop_002__A045
+    source: bones-seed/soma_uniform/bvh/221010/walk_arc_cw_loop_002__A045.bvh
+  - name: arc_walk_left_loop_001__A032
+    source: bones-seed/soma_uniform/bvh/220720/arc_walk_left_loop_001__A032.bvh
+  - name: turn_walk_360_002__A046
+    source: bones-seed/soma_uniform/bvh/221010/turn_walk_360_002__A046.bvh
+  - name: jog_forward_loop_001__A033
+    source: bones-seed/soma_uniform/bvh/220721/jog_forward_loop_001__A033.bvh
+  - name: jog_forward_loop_001__A034
+    source: bones-seed/soma_uniform/bvh/220721/jog_forward_loop_001__A034.bvh
+  - name: jog_arc_cw_loop_R_fast_001__A451
+    source: bones-seed/soma_uniform/bvh/230907/jog_arc_cw_loop_R_fast_001__A451.bvh
+  - name: jog_sideway_left_loop_002__A021
+    source: bones-seed/soma_uniform/bvh/220713/jog_sideway_left_loop_002__A021.bvh
+  - name: jog_ff_loop_270_001__A051
+    source: bones-seed/soma_uniform/bvh/221011/jog_ff_loop_270_001__A051.bvh
+  - name: jog_ff_loop_225_001__A093
+    source: bones-seed/soma_uniform/bvh/230102/jog_ff_loop_225_001__A093.bvh
+  - name: jog_ff_loop_315_003__A052
+    source: bones-seed/soma_uniform/bvh/221011/jog_ff_loop_315_003__A052.bvh
+  - name: jog_backward_loop_001__A035
+    source: bones-seed/soma_uniform/bvh/220721/jog_backward_loop_001__A035.bvh
+  - name: jog_sideway_left_loop_001__A025
+    source: bones-seed/soma_uniform/bvh/220714/jog_sideway_left_loop_001__A025.bvh
+  - name: jog_arc_cw_loop_001__A047
+    source: bones-seed/soma_uniform/bvh/221010/jog_arc_cw_loop_001__A047.bvh
+  - name: arc_jog_left_loop_001__A036
+    source: bones-seed/soma_uniform/bvh/220721/arc_jog_left_loop_001__A036.bvh
+  - name: turn_jog_360_001__A053
+    source: bones-seed/soma_uniform/bvh/221012/turn_jog_360_001__A053.bvh
+  - name: jog_forward_start_001__A037
+    source: bones-seed/soma_uniform/bvh/220727/jog_forward_start_001__A037.bvh
+  - name: jog_forward_stop_001__A038
+    source: bones-seed/soma_uniform/bvh/220727/jog_forward_stop_001__A038.bvh
+  - name: run_start_180_R_001__A328
+    source: bones-seed/soma_uniform/bvh/230417/run_start_180_R_001__A328.bvh
+  # Not run_start_180_R_002__A333: the T2 ground correction finds no feasible solution.
+  - name: run_start_180_R_003__A331
+    source: bones-seed/soma_uniform/bvh/230418/run_start_180_R_003__A331.bvh
+  - name: run_stop_180_R_001__A327
+    source: bones-seed/soma_uniform/bvh/230417/run_stop_180_R_001__A327.bvh
+  - name: turn_run_360_R_002__A329
+    source: bones-seed/soma_uniform/bvh/230417/turn_run_360_R_002__A329.bvh
+  - name: turn_run_360_R_001__A345
+    source: bones-seed/soma_uniform/bvh/230424/turn_run_360_R_001__A345.bvh
+  - name: run_like_crazy_R_001__A533
+    source: bones-seed/soma_uniform/bvh/240327/run_like_crazy_R_001__A533.bvh
+  - name: step_rotate_idle_090_001__A039
+    source: bones-seed/soma_uniform/bvh/220727/step_rotate_idle_090_001__A039.bvh

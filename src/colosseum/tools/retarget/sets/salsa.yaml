@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=none
+clips:
+  # 9.85 s: salsa step with rhythmic footwork, then stands still.
+  - name: dance_latino_salsa_step_180_R_001__A321
+    source: bones-seed/soma_uniform/bvh/230414/dance_latino_salsa_step_180_R_001__A321.bvh

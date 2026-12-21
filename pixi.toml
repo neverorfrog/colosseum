@@ -1,0 +1,136 @@
+[workspace]
+name = "colosseum"
+version = "0.1.0"
+platforms = [{ name = "dev", platform = "linux-64", cuda = "12.0" }]
+channels = [
+    "https://prefix.dev/pixi-build-backends",
+    "https://prefix.dev/conda-forge",
+    "https://prefix.dev/spqr",
+    "robostack-staging",
+]
+preview = ["pixi-build"]
+
+[package]
+name = "colosseum"
+version = "0.1.0"
+
+[package.build.backend]
+name = "pixi-build-python"
+version = "*"
+
+[environments]
+default = { solve-group = "default" }
+docs = { features = ["docs"], no-default-feature = true, solve-group = "docs" }
+retarget = { features = ["retarget"], no-default-feature = true, solve-group = "retarget" }
+datasets = { features = ["python311", "datasets"], no-default-feature = true, solve-group = "datasets" }
+
+[tasks]
+
+# Training
+train = { cmd = "python -m colosseum.scripts.train", description = "Train with custom PPO" }
+play = { cmd = "python -m colosseum.scripts.play", description = "Evaluate trained policy in simulation" }
+evaluate = { cmd = "python -m colosseum.evaluation.runner", description = "Evaluate task metrics over seeded episodes" }
+eval-replay = { cmd = "python -m colosseum.evaluation.replay", description = "Replay an evaluation with a comparison policy ghost" }
+import-run = { cmd = "python -m colosseum.scripts.deploy.import_run", description = "Import a run from another machine into the model registry" }
+
+# Models
+remove-model = { cmd = "python -m colosseum.scripts.models delete", description = "Remove a TASK/NAME from models/ and the registry, keeping training logs" }
+
+# Motions
+record = { cmd = "python -m colosseum.scripts.record", description = "Record a tracking policy through its motion set: retargeted -> tracked clips (--checkpoint [--set])" }
+inspect = { cmd = "python -m colosseum.tools.retarget.inspect_motions", description = "Inspect a motion set's clips in the browser (--robot [--stage tracked] [--set])" }
+
+# Utilities
+setup = {cmd = "./setup.sh", description = "Setup"}
+check = { cmd = "ruff check src tests && pytest -q tests/test_architecture.py", description = "Lint and check package boundaries and CLI entry points" }
+
+# ============================================
+# DEFAULT (TRAIN) ENVIRONMENT
+# Requires linux-64 and CUDA 12.0
+# ============================================
+[activation.env]
+LD_PRELOAD = "$CONDA_PREFIX/lib/libstdc++.so.6"
+
+[dependencies]
+pyarrow = "*"
+python = "3.11.*"
+ty = ">=0.0.32,<0.0.33"
+pydantic = ">=2.13.3,<3"
+evdev = ">=1.9.3,<2"
+pytest = ">=9.0.3,<10"
+wandb = ">=0.26.1,<0.27"
+ipykernel = ">=7.2.0,<8"
+loguru = ">=0.7.3,<0.8"
+ruff = ">=0.15.20,<0.16"
+c-compiler = ">=2.0.0,<3"
+cxx-compiler = ">=2.0.0,<3"
+trackio = ">=0.45.0,<0.46"
+
+[pypi-dependencies]
+colosseum = {path = ".", editable = true}
+mjlab = {git = "https://github.com/neverorfrog/mjlab.git", rev = "7fdf91d66a12fdb057809a6dda0811f470c71631", editable = true}
+gymnasium = {version = "*", extras = ["classic_control"]}
+opencv-python = ">=4.13.0.92, <5"
+tyro = ">=1.0.13, <2"
+onnxruntime = ">=1.22.2,<2"
+
+# ============================================
+# SHARED PYTHON VERSION
+# Shared requirement only; environments retain independent solve groups.
+# ============================================
+[feature.python311.dependencies]
+python = "3.11.*"
+
+# ============================================
+# RETARGETING (SOMA, OmniRetarget), apart from training.
+# colosseum runs from src/ (PYTHONPATH), not installed: its mjlab needs torch >= 2.14,
+# this environment pins torch < 2.14. The SOMA revision is pinned by external/soma-retargeter.
+# ============================================
+[feature.retarget.activation.env]
+PYTHONPATH = "$PIXI_PROJECT_ROOT/src"
+
+[feature.retarget.dependencies]
+python = "3.12.*"
+git = "*"
+git-lfs = "==3.8.1"
+loguru = ">=0.7.3,<0.8"
+pyyaml = "*"
+
+[feature.retarget.pypi-dependencies]
+soma-retargeter = { path = "external/soma-retargeter", editable = true }
+# SOMA output changes with warp (0.7 deg at 1.20): the version the motions were built with.
+warp-lang = "==1.19.0"
+mujoco = ">=4.0.1,<4.1"
+cvxpy = ">=1.9.3,<2"
+trimesh = "*"
+viser = "*"
+tyro = ">=1.0.13, <2"
+torch = ">=2.13,<2.14"
+# Holosoma cascaded retargeter (GMR IK), at holosoma's pins.
+mink = "==1.1.0"
+qpsolvers = "==4.8.1"
+daqp = "==0.7.2"
+
+[feature.retarget.tasks]
+retarget = { cmd = "python -m colosseum.tools.retarget.retarget", description = "Retarget a motion set, or one clip of it (--robot --set <set>[/<clip>]); SOMA for BONES-SEED, OmniRetarget otherwise" }
+
+# ============================================
+# DATASET DOWNLOADS
+# ============================================
+[feature.datasets.pypi-dependencies]
+huggingface-hub = "==2.4.0"
+tyro = ">=1.0.13, <2"
+tqdm = "*"
+
+[feature.datasets.tasks]
+download = { cmd = "python src/colosseum/scripts/download/datasets.py", description = "Download a raw dataset from upstream (--dataset lafan|bones-seed)" }
+
+# ============================================
+# DOCS FEATURE
+# ============================================
+[feature.docs.dependencies]
+mkdocs-material = ">=9.6.14,<10"
+
+[feature.docs.tasks]
+build-docs = "mkdocs build --strict"
+docs = { cmd = "mkdocs serve", description = "Serve the docs locally" }

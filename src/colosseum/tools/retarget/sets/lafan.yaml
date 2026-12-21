@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=none
+# T2:
+# LAFAN crops, retargeted with OmniRetarget. The first three are the hard cases the tracker
+# settings were checked on; the rest cover speed, turning, sideways and backward motion.
+# T1:
+clips:
+  - name: walk1_subject5_239_247
+    source: lafan/raw/walk1_subject5.bvh
+    start_s: 239.0
+    end_s: 247.0
+  - name: run2_subject4_40p5_48p5
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 40.5
+    end_s: 48.5
+  - name: run2_subject1_67p5_75p5
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 67.5
+    end_s: 75.5
+  - name: run2_subject4_233p5_241p5
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 233.5
+    end_s: 241.5
+  - name: walk1_subject1_64p5_72p5
+    source: lafan/raw/walk1_subject1.bvh
+    start_s: 64.5
+    end_s: 72.5
+  - name: walk3_subject4_79p5_87p5
+    source: lafan/raw/walk3_subject4.bvh
+    start_s: 79.5
+    end_s: 87.5
+  - name: run2_subject4_49p5_57p5
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 49.5
+    end_s: 57.5
+  - name: run2_subject4_16_24
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 16.0
+    end_s: 24.0
+  - name: sprint1_subject2_5_13
+    source: lafan/raw/sprint1_subject2.bvh
+    start_s: 5.0
+    end_s: 13.0
+  - name: run1_subject5_139p5_147p5
+    source: lafan/raw/run1_subject5.bvh
+    start_s: 139.5
+    end_s: 147.5
+  - name: run1_subject2_205_213
+    source: lafan/raw/run1_subject2.bvh
+    start_s: 205.0
+    end_s: 213.0
+  - name: walk3_subject1_35p5_43p5
+    source: lafan/raw/walk3_subject1.bvh
+    start_s: 35.5
+    end_s: 43.5
+  - name: walk1_subject1_105p5_113p5
+    source: lafan/raw/walk1_subject1.bvh
+    start_s: 105.5
+    end_s: 113.5
+  - name: walk1_subject2_84_92
+    source: lafan/raw/walk1_subject2.bvh
+    start_s: 84.0
+    end_s: 92.0
+  - name: run2_subject4_192_197
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 192.0
+    end_s: 197.0
+  - name: walk1_subject5_231_239
+    source: lafan/raw/walk1_subject5.bvh
+    start_s: 231.0
+    end_s: 239.0
+  - name: walk2_subject4_12_20
+    source: lafan/raw/walk2_subject4.bvh
+    start_s: 12.0
+    end_s: 20.0
+  - name: sprint1_subject2_55_63
+    source: lafan/raw/sprint1_subject2.bvh
+    start_s: 55.0
+    end_s: 63.0
+  - name: walk1_subject2_150p5_158p5
+    source: lafan/raw/walk1_subject2.bvh
+    start_s: 150.5
+    end_s: 158.5
+  - name: walk2_subject1_14p5_22p5
+    source: lafan/raw/walk2_subject1.bvh
+    start_s: 14.5
+    end_s: 22.5
+  - name: walk1_subject5_123p5_131p5
+    source: lafan/raw/walk1_subject5.bvh
+    start_s: 123.5
+    end_s: 131.5
+  - name: walk3_subject4_70p5_78p5
+    source: lafan/raw/walk3_subject4.bvh
+    start_s: 70.5
+    end_s: 78.5
+  - name: sprint1_subject2_67_75
+    source: lafan/raw/sprint1_subject2.bvh
+    start_s: 67.0
+    end_s: 75.0
+  - name: walk3_subject2_81p033333333_96p7
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 81.033333333
+    end_s: 96.7
+  - name: walk3_subject2_121p233333333_167
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 121.233333333
+    end_s: 167.0
+  - name: walk3_subject2_200p966666667_211p5
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 200.966666667
+    end_s: 211.5
+  # --- Curated for the T1 ---
+  # Sprint, above 3 m/s on the T2.
+  - name: sprint1_subject2_96_99
+    source: lafan/raw/sprint1_subject2.bvh
+    start_s: 96.5
+    end_s: 99.5
+  # Fast run while turning; a tracker on this crop missed the record thresholds before.
+  - name: run2_subject4_116_124
+    source: lafan/raw/run2_subject4.bvh
+    start_s: 116.6
+    end_s: 124.6
+  - name: walk3_subject2_181_189
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 181.0
+    end_s: 189.0
+  - name: run1_subject5_205p5_213p5
+    source: lafan/raw/run1_subject5.bvh
+    start_s: 205.5
+    end_s: 213.5
+  - name: walk1_subject5_139_147
+    source: lafan/raw/walk1_subject5.bvh
+    start_s: 139.0
+    end_s: 147.0
+  - name: walk2_subject1_126_131
+    source: lafan/raw/walk2_subject1.bvh
+    start_s: 126.0
+    end_s: 131.0
+  - name: walk3_subject1_5p3_9
+    source: lafan/raw/walk3_subject1.bvh
+    start_s: 5.3
+    end_s: 9.0
+  - name: walk2_subject4_73p8_76p9
+    source: lafan/raw/walk2_subject4.bvh
+    start_s: 73.8
+    end_s: 76.9
+  - name: walk2_subject4_83p7_87p4
+    source: lafan/raw/walk2_subject4.bvh
+    start_s: 83.7
+    end_s: 87.4
+  - name: walk2_subject4_90p4_97p3
+    source: lafan/raw/walk2_subject4.bvh
+    start_s: 90.4
+    end_s: 97.3
+  - name: run2_subject1_92p6_101p7
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 92.6
+    end_s: 101.7
+  - name: run2_subject1_102p7_107p3
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 102.7
+    end_s: 107.3
+  - name: run2_subject1_110p4_120p1
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 110.4
+    end_s: 120.1
+  - name: run2_subject1_120p9_128p1
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 120.9
+    end_s: 128.1
+  - name: run2_subject1_178p8_201p133333333
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 178.8
+    end_s: 201.133333333
+  # run2_subject1_201p533333333_243p366666667,
+  # split around its T1 retarget spikes (process_motions' 30 m/s^2 check).
+  - name: run2_subject1_201p6_217p8
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 201.6
+    end_s: 217.8
+  - name: run2_subject1_218p7_224p4
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 218.7
+    end_s: 224.4
+  - name: run2_subject1_225p2_236p7
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 225.2
+    end_s: 236.7
+  - name: run2_subject1_237p4_243p3
+    source: lafan/raw/run2_subject1.bvh
+    start_s: 237.4
+    end_s: 243.3
+  # walk3_subject2_121p233333333_198p966666667,
+  # split around its T1 retarget spikes (process_motions' 30 m/s^2 check).
+  - name: walk3_subject2_121p3_166p2
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 121.3
+    end_s: 166.2
+  - name: walk3_subject2_177p5_191p2
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 177.5
+    end_s: 191.2
+  - name: walk3_subject2_211p533333333_244p8
+    source: lafan/raw/walk3_subject2.bvh
+    start_s: 211.533333333
+    end_s: 244.8

@@ -1,0 +1,78 @@
+{
+  "contact_correction": {
+    "transition_frames": 4,
+    "propagation_ratio": 0.4,
+    "rotation_propagation_ratio": 0.15,
+    "enable_flatten_foot_plant": true,
+    "sole_normal_local": [
+      0,
+      0,
+      1
+    ]
+  },
+  "limb_stabilizer": {
+    "ik_iterations": 20,
+    "joint_limit_weight": 10,
+    "effectors": {
+      "waist_yaw_link": [
+        30,
+        8
+      ],
+      "left_hip_yaw_link": [
+        1.5,
+        0.15
+      ],
+      "left_knee_pitch_link": [
+        1,
+        1
+      ],
+      "left_ankle_roll_link": [
+        10,
+        2
+      ],
+      "right_hip_yaw_link": [
+        1.5,
+        0.15
+      ],
+      "right_knee_pitch_link": [
+        1,
+        1
+      ],
+      "right_ankle_roll_link": [
+        10,
+        2
+      ]
+    },
+    "ik_root": 0,
+    "root_correction_ratio": 1,
+    "root_smooth_alpha": 0.8,
+    "ik_limbs": {
+      "LeftFoot": {
+        "effectors": [
+          1,
+          2,
+          3
+        ],
+        "hint_reference": 2,
+        "hint_offset": [
+          0.25,
+          0,
+          0
+        ]
+      },
+      "RightFoot": {
+        "effectors": [
+          4,
+          5,
+          6
+        ],
+        "hint_reference": 5,
+        "hint_offset": [
+          0.25,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

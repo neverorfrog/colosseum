@@ -1,0 +1,44 @@
+# Ignore Python bytecode cache directories and files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.json
+!src/colosseum/robots/t2/retarget/soma/*.json
+
+# Ignore virtual environment directories
+venv/
+env/
+.virtualenv/
+.venv/
+env.bak/
+venv.bak/
+*/.clangd
+external/*
+output/
+
+# Ignore distribution/build directories and files
+build/
+dist/
+*.egg-info/
+.eggs/
+site/
+site-packages/
+
+# Models and logs
+logs/
+wandb/
+/evaluations/
+.vscode/settings.json
+/models
+/motions
+
+# Raw datasets
+/data/*
+
+# Include external submodules
+!external/soma-retargeter/
+
+# Local analysis scripts and runtime logs, never committed
+scratch/
+MUJOCO_LOG.TXT

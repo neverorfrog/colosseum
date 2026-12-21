@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=none
+clips:
+  # 7.3 s: 2.5 s standing, a 360-degree spin stepping to the left, then idle facing forward.
+  - name: dance_basic_turn_v1_270_R_001__A306_M
+    source: bones-seed/soma_uniform/bvh/230411/dance_basic_turn_v1_270_R_001__A306_M.bvh
